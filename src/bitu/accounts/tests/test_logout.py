@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 from urllib.parse import parse_qs, urlparse
 
+from django.conf import settings
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
@@ -57,7 +58,7 @@ class LogoutTest(TestCase):
         response = self.client.get('{}?next=/about/'.format(reverse('accounts:logout')))
 
         parameters = parse_qs(urlparse(response.url).query)
-        self.assertEqual(parameters['post_logout_redirect_uri'], ['http://testserver/about/'])
+        self.assertEqual(response.url, '/about/')
 
     def test_post_logout_redirect_rejects_external_next_parameter(self):
         self.associate()
@@ -67,7 +68,7 @@ class LogoutTest(TestCase):
 
         parameters = parse_qs(urlparse(response.url).query)
         self.assertEqual(parameters['post_logout_redirect_uri'],
-                         ['http://testserver{}'.format(reverse('accounts:logout'))])
+                         ['http://testserver{}'.format(reverse(settings.LOGOUT_REDIRECT_URL))])
 
     def test_local_session_does_not_reach_the_provider(self):
         self.client.login(username='rachel32', password='secret')

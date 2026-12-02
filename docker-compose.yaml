@@ -106,3 +106,13 @@ services:
       default:
         aliases:
           - bitu.local.wmftest.net
+    ldap-ui:
+      image: dnknth/ldap-ui
+      ports:
+        - 127.0.0.1:5000:5000
+      depends_on:
+        - ldap
+      environment:
+        LDAP_URL: "${LDAP_URL:-ldap://ldap/}"
+        USE_TLS: ${USE_TLS:-}
+        BIND_PATTERN: "%s,dc=example,dc=org"

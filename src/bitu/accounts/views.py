@@ -90,12 +90,11 @@ class OIDCLogoutView(LogoutView):
 
         return None
 
-    def get_next_page(self):
+    def get_default_redirect_url(self):
         # Django has already verified that the redirect stays within Bitu, so
         # the value is safe to pass on as a post logout redirect.
-        next_page = super().get_next_page()
+        next_page = super().get_default_redirect_url()
         end_session_url = self.get_end_session_url()
-
         if not self.id_token or not end_session_url:
             return next_page
 
