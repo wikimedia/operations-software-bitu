@@ -53,7 +53,7 @@ services:
           - db.local.wmftest.net
 
   cas:
-    image: cas:7.2.4
+    image: cas:8.0.3
     ports:
       - "8443:8443"
     links:
@@ -106,13 +106,13 @@ services:
       default:
         aliases:
           - bitu.local.wmftest.net
-    ldap-ui:
-      image: dnknth/ldap-ui
-      ports:
-        - 127.0.0.1:5000:5000
-      depends_on:
-        - ldap
-      environment:
-        LDAP_URL: "${LDAP_URL:-ldap://ldap/}"
-        USE_TLS: ${USE_TLS:-}
-        BIND_PATTERN: "%s,dc=example,dc=org"
+  ldap-ui:
+    image: dnknth/ldap-ui
+    ports:
+      - 127.0.0.1:5000:5000
+    depends_on:
+      - ldap
+    environment:
+      LDAP_URL: "${LDAP_URL:-ldap://ldap/}"
+      USE_TLS: ${USE_TLS:-}
+      BIND_PATTERN: "%s,dc=example,dc=org"
