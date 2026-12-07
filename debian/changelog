@@ -1,3 +1,13 @@
+bitu (0.1.19) trixie-wikimedia; urgency=low
+  [Perry Fraser]
+  * Clean up settings in Docker environment
+  [Arendpieter]
+  * Allow backchannel sign out when using OIDC login (T392350)
+  [Simon Lyngshede]
+  * Django 4.2 updates (T446812)
+
+ -- Simon Lyngshede <slyngshede@wikimedia.org>  Mon, 7 Dec 2026 15:08:45 +0100
+
 bitu (0.1.18) bookworm-wikimedia; urgency=low
 
   [Taavi Väänänen]
